@@ -2,6 +2,7 @@ package com.ps.users_contacts.controllers;
 
 import com.ps.users_contacts.dtos.GetUserDto;
 import com.ps.users_contacts.dtos.PostUserDto;
+import com.ps.users_contacts.dtos.UpdateUserDto;
 import com.ps.users_contacts.entities.User;
 import com.ps.users_contacts.services.UserService;
 import org.springframework.http.ResponseEntity;
@@ -11,6 +12,7 @@ import java.util.List;
 
 @RestController
 @RequestMapping("/user")
+@CrossOrigin
 public class UserController {
     private final UserService userService;
 
@@ -18,7 +20,7 @@ public class UserController {
         this.userService = userService;
     }
 
-    @PostMapping("")
+    @PostMapping("/post")
     public ResponseEntity<GetUserDto> postUser(@RequestBody PostUserDto user) {
         GetUserDto usuario = userService.createUser(user);
         if(usuario == null) {
@@ -27,13 +29,28 @@ public class UserController {
         return ResponseEntity.ok(usuario);
     }
 
-    @GetMapping("")
+    @GetMapping("/get")
     public ResponseEntity<List<GetUserDto>> getUsers(@RequestParam(required = false) Long id) {
         List<GetUserDto> usuario = userService.getUsers(id);
         if(usuario.isEmpty()) {
             return ResponseEntity.badRequest().body(null);
         }
         return ResponseEntity.ok(usuario);
+    }
+
+    @PutMapping("/update")
+    public ResponseEntity<GetUserDto> updateUser(@RequestBody UpdateUserDto user) {
+        GetUserDto usuario = userService.updateUser(user);
+        if(usuario == null) {
+            return ResponseEntity.badRequest().body(null);
+        }
+        return ResponseEntity.ok(usuario);
+    }
+
+    @DeleteMapping("/delete")
+    public ResponseEntity<GetUserDto> deleteUser(@RequestParam Long id) {
+        userService.deleteUser(id);
+        return ResponseEntity.ok(null);
     }
 
 }

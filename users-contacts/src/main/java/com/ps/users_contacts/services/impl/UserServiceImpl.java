@@ -2,6 +2,7 @@ package com.ps.users_contacts.services.impl;
 
 import com.ps.users_contacts.dtos.GetUserDto;
 import com.ps.users_contacts.dtos.PostUserDto;
+import com.ps.users_contacts.dtos.UpdateUserDto;
 import com.ps.users_contacts.entities.Contact;
 import com.ps.users_contacts.entities.User;
 import com.ps.users_contacts.repositories.ContactRepository;
@@ -32,6 +33,9 @@ public class UserServiceImpl implements UserService {
     public GetUserDto createUser(PostUserDto user) {//Guardar User y su Contact
         if (userRepository.existsByEmail(user.getEmail())) {
             throw new IllegalArgumentException("Usuario con ese Email ya existe");
+        }
+        if (userRepository.existsByDni(user.getDni())) {
+            throw new IllegalArgumentException("Usuario con ese Dni ya existe");
         }
         if(user == null){
             return null;
@@ -88,12 +92,35 @@ public class UserServiceImpl implements UserService {
     }
 
     @Override
-    public User updateUser(User user) { //Updatear User y Contact
-        return null;
+    public GetUserDto updateUser(UpdateUserDto updatedUser) { //Updatear User y Contact
+        if(!userRepository.existsById(updatedUser.getId())) {
+            throw new IllegalArgumentException("Usuario no encontrado");
+        }
+        Optional<User> u = userRepository.findById(updatedUser.getId());
+        if(u.isEmpty()) {
+            return null;
+        }
+        User user = u.get();
+        user.getContact().setAddress(updatedUser.getAddress());
+        user.getContact().setPhone(updatedUser.getPhone());
+        userRepository.save(user);
+
+        GetUserDto returnUser = modelMapper.map(user, GetUserDto.class);
+        returnUser.setAddress(user.getContact().getAddress());
+        returnUser.setPhone(user.getContact().getPhone());
+
+        return returnUser;//Revisar
     }
 
     @Override
-    public void deleteUser(Long id) {//Hay que borrar los datos de talleres y roles
+    public void deleteUser(Long id) {
+        if(!userRepository.existsById(id)) {
+            throw new IllegalArgumentException("Usuario no encontrado");
+        }
+        userRepository.deleteById(id);
 
+        //Hay que borrar los datos de talleres y roles (Conexion con Microservicio Talleres)
+
+        System.out.println("Usuario Eliminado");
     }
 }
