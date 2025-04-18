@@ -35,8 +35,6 @@ public class User {
     @Column
     private String password;
 
-    @Column
-    private Boolean status;
 
     @Column
     private LocalDate birthDate;
@@ -44,8 +42,6 @@ public class User {
     @Column
     private LocalDateTime createdAt;
 
-    @Column
-    private LocalDateTime deactivatedAt;
 
     @OneToMany(mappedBy = "user", cascade = CascadeType.ALL, orphanRemoval = true)
     private List<UserRole> userRoles = new ArrayList<>();

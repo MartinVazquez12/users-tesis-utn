@@ -45,23 +45,22 @@ public class UserServiceImpl implements UserService {
         u.setFirstName(user.getFirstName());
         u.setLastName(user.getLastName());
         u.setCreatedAt(LocalDateTime.now());
-        u.setDeactivatedAt(null);
+
         u.setBirthDate(user.getBirthDate());
         u.setDni(user.getDni());
         u.setPassword(user.getPassword());
-        u.setStatus(true);
+
         Contact contact = new Contact();
         contact.setAddress(user.getAddress());
         contact.setPhone(user.getPhone());
         contact.setUser(u);
         u.setContact(contact);
-        userRepository.save(u);
+        User userSaved = userRepository.save(u);
 
 
         GetUserDto getUserDto = modelMapper.map(user, GetUserDto.class);
+        getUserDto.setId(userSaved.getId());
         getUserDto.setCreatedAt(u.getCreatedAt());
-        getUserDto.setDeactivatedAt(u.getDeactivatedAt());
-        getUserDto.setStatus(u.getStatus());
 
         return getUserDto;
     }
@@ -117,7 +116,12 @@ public class UserServiceImpl implements UserService {
         if(!userRepository.existsById(id)) {
             throw new IllegalArgumentException("Usuario no encontrado");
         }
+        Optional<User> userToDelete = userRepository.findById(id);
+        if(userToDelete.isEmpty()) {
+            return;
+        }
         userRepository.deleteById(id);
+
 
         //Hay que borrar los datos de talleres y roles (Conexion con Microservicio Talleres)
 
