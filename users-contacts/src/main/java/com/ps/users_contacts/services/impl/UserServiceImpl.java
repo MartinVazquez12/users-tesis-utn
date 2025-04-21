@@ -1,17 +1,18 @@
 package com.ps.users_contacts.services.impl;
 
-import com.ps.users_contacts.dtos.GetUserDto;
-import com.ps.users_contacts.dtos.PostUserDto;
-import com.ps.users_contacts.dtos.UpdateUserDto;
+import com.ps.users_contacts.dtos.*;
 import com.ps.users_contacts.entities.Contact;
 import com.ps.users_contacts.entities.User;
+import com.ps.users_contacts.mappers.UserMapper;
 import com.ps.users_contacts.repositories.ContactRepository;
 import com.ps.users_contacts.repositories.UserRepository;
 import com.ps.users_contacts.services.UserService;
 import lombok.RequiredArgsConstructor;
 import org.modelmapper.ModelMapper;
+import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.stereotype.Service;
 
+import java.nio.CharBuffer;
 import java.time.LocalDateTime;
 import java.util.ArrayList;
 import java.util.Arrays;
@@ -22,15 +23,18 @@ import java.util.Optional;
 public class UserServiceImpl implements UserService {
     private final UserRepository userRepository;
     private final ModelMapper modelMapper;
+    private final PasswordEncoder passwordEncoder;
+    private final UserMapper userMapper;
 
-    public UserServiceImpl(UserRepository userRepository, ModelMapper modelMapper) {
+    public UserServiceImpl(UserRepository userRepository, ModelMapper modelMapper, PasswordEncoder passwordEncoder, UserMapper userMapper) {
         this.userRepository = userRepository;
         this.modelMapper = modelMapper;
+        this.passwordEncoder = passwordEncoder;
+        this.userMapper = userMapper;
     }
 
-
     @Override
-    public GetUserDto createUser(PostUserDto user) {//Guardar User y su Contact
+    public UserDto createUser(PostUserDto user) {//Guardar User y su Contact
         if (userRepository.existsByEmail(user.getEmail())) {
             throw new IllegalArgumentException("Usuario con ese Email ya existe");
         }
@@ -48,7 +52,9 @@ public class UserServiceImpl implements UserService {
 
         u.setBirthDate(user.getBirthDate());
         u.setDni(user.getDni());
-        u.setPassword(user.getPassword());
+        u.setPassword(
+                passwordEncoder.encode(CharBuffer.wrap(user.getPassword()))
+        );
 
         Contact contact = new Contact();
         contact.setAddress(user.getAddress());
@@ -58,9 +64,8 @@ public class UserServiceImpl implements UserService {
         User userSaved = userRepository.save(u);
 
 
-        GetUserDto getUserDto = modelMapper.map(user, GetUserDto.class);
+        UserDto getUserDto = modelMapper.map(user, UserDto.class);
         getUserDto.setId(userSaved.getId());
-        getUserDto.setCreatedAt(u.getCreatedAt());
 
         return getUserDto;
     }
@@ -126,5 +131,18 @@ public class UserServiceImpl implements UserService {
         //Hay que borrar los datos de talleres y roles (Conexion con Microservicio Talleres)
 
         System.out.println("Usuario Eliminado");
+    }
+
+    @Override
+    public UserDto login(CredentialsDto credentials) {
+        User user = userRepository.findByEmail(credentials.login());
+        if(user == null) {
+            throw new IllegalArgumentException("Usuario no encontrado");
+        }
+        //Encoder (HASH)
+        if(passwordEncoder.matches(CharBuffer.wrap(credentials.password()), user.getPassword())) {
+            return userMapper.toUserDto(user);
+        }
+        throw new IllegalArgumentException("Contraseña incorrecta");
     }
 }

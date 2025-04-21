@@ -1,8 +1,10 @@
 package com.ps.users_contacts.controllers;
 
+import com.ps.users_contacts.configs.UserAuthProvider;
 import com.ps.users_contacts.dtos.GetUserDto;
 import com.ps.users_contacts.dtos.PostUserDto;
 import com.ps.users_contacts.dtos.UpdateUserDto;
+import com.ps.users_contacts.dtos.UserDto;
 import com.ps.users_contacts.entities.User;
 import com.ps.users_contacts.services.UserService;
 import org.springframework.http.ResponseEntity;
@@ -15,17 +17,20 @@ import java.util.List;
 @CrossOrigin
 public class UserController {
     private final UserService userService;
+    private final UserAuthProvider userAuthProvider;
 
-    public UserController(UserService userService) {
+    public UserController(UserService userService, UserAuthProvider userAuthProvider) {
         this.userService = userService;
+        this.userAuthProvider = userAuthProvider;
     }
 
     @PostMapping("/post")
-    public ResponseEntity<GetUserDto> postUser(@RequestBody PostUserDto user) {
-        GetUserDto usuario = userService.createUser(user);
+    public ResponseEntity<UserDto> postUser(@RequestBody PostUserDto user) {
+        UserDto usuario = userService.createUser(user);
         if(usuario == null) {
             return ResponseEntity.badRequest().body(null);
         }
+        usuario.setToken(userAuthProvider.createToken(usuario));
         return ResponseEntity.ok(usuario);
     }
 
