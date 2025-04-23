@@ -6,7 +6,7 @@ import org.springframework.stereotype.Repository;
 
 @Repository
 public interface UserRepository extends JpaRepository<User, Long> {
-    Boolean existsByEmail(String email);
     Boolean existsByDni(String dni);
-    User findByEmail(String email);
+    boolean existsByEmailIgnoreCase(String email);
+    User findByEmailIgnoreCase(String email);
 }

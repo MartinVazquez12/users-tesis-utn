@@ -4,10 +4,9 @@ import com.ps.users_contacts.dtos.*;
 import com.ps.users_contacts.entities.Contact;
 import com.ps.users_contacts.entities.User;
 import com.ps.users_contacts.mappers.UserMapper;
-import com.ps.users_contacts.repositories.ContactRepository;
 import com.ps.users_contacts.repositories.UserRepository;
+import com.ps.users_contacts.services.RoleService;
 import com.ps.users_contacts.services.UserService;
-import lombok.RequiredArgsConstructor;
 import org.modelmapper.ModelMapper;
 import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.stereotype.Service;
@@ -25,17 +24,19 @@ public class UserServiceImpl implements UserService {
     private final ModelMapper modelMapper;
     private final PasswordEncoder passwordEncoder;
     private final UserMapper userMapper;
+    private final RoleService roleService;
 
-    public UserServiceImpl(UserRepository userRepository, ModelMapper modelMapper, PasswordEncoder passwordEncoder, UserMapper userMapper) {
+    public UserServiceImpl(UserRepository userRepository, ModelMapper modelMapper, PasswordEncoder passwordEncoder, UserMapper userMapper, RoleService roleService) {
         this.userRepository = userRepository;
         this.modelMapper = modelMapper;
         this.passwordEncoder = passwordEncoder;
         this.userMapper = userMapper;
+        this.roleService = roleService;
     }
 
     @Override
     public UserDto createUser(PostUserDto user) {//Guardar User y su Contact
-        if (userRepository.existsByEmail(user.getEmail())) {
+        if (userRepository.existsByEmailIgnoreCase(user.getEmail())) {
             throw new IllegalArgumentException("Usuario con ese Email ya existe");
         }
         if (userRepository.existsByDni(user.getDni())) {
@@ -66,6 +67,9 @@ public class UserServiceImpl implements UserService {
 
         UserDto getUserDto = modelMapper.map(user, UserDto.class);
         getUserDto.setId(userSaved.getId());
+
+        //Le doy por defecto el rol de Usuario normal
+        roleService.giveRoleToUser(userSaved.getId(), Arrays.asList(2L));
 
         return getUserDto;
     }
@@ -135,7 +139,7 @@ public class UserServiceImpl implements UserService {
 
     @Override
     public UserDto login(CredentialsDto credentials) {
-        User user = userRepository.findByEmail(credentials.login());
+        User user = userRepository.findByEmailIgnoreCase(credentials.login());
         if(user == null) {
             throw new IllegalArgumentException("Usuario no encontrado");
         }
