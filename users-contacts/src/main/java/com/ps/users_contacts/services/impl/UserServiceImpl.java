@@ -10,6 +10,7 @@ import com.ps.users_contacts.services.UserService;
 import org.modelmapper.ModelMapper;
 import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.stereotype.Service;
+import org.springframework.web.client.RestTemplate;
 
 import java.nio.CharBuffer;
 import java.time.LocalDateTime;
@@ -25,13 +26,15 @@ public class UserServiceImpl implements UserService {
     private final PasswordEncoder passwordEncoder;
     private final UserMapper userMapper;
     private final RoleService roleService;
+    private final RestTemplate restTemplate;
 
-    public UserServiceImpl(UserRepository userRepository, ModelMapper modelMapper, PasswordEncoder passwordEncoder, UserMapper userMapper, RoleService roleService) {
+    public UserServiceImpl(UserRepository userRepository, ModelMapper modelMapper, PasswordEncoder passwordEncoder, UserMapper userMapper, RoleService roleService, RestTemplate restTemplate) {
         this.userRepository = userRepository;
         this.modelMapper = modelMapper;
         this.passwordEncoder = passwordEncoder;
         this.userMapper = userMapper;
         this.roleService = roleService;
+        this.restTemplate = restTemplate;
     }
 
     @Override
@@ -148,5 +151,24 @@ public class UserServiceImpl implements UserService {
             return userMapper.toUserDto(user);
         }
         throw new IllegalArgumentException("Contraseña incorrecta");
+    }
+
+    @Override
+    public void changePassword(ChangePasswordDto changePasswordDto) {
+        String url = "http://localhost:8082/token/validate-token-return?token=" + changePasswordDto.getToken();
+
+        String email = restTemplate.getForObject(url, String.class);
+
+        System.out.println("Email asociado al token: " + email);
+
+        User user = userRepository.findByEmailIgnoreCase(email);
+        if(user == null) {
+            throw new IllegalArgumentException("Usuario no encontrado");
+        }
+        user.setPassword(
+                passwordEncoder.encode(CharBuffer.wrap(changePasswordDto.getNewPassword()))
+        );
+        userRepository.save(user);
+        System.out.println("Password cambiado");
     }
 }

@@ -1,10 +1,7 @@
 package com.ps.users_contacts.controllers;
 
 import com.ps.users_contacts.configs.UserAuthProvider;
-import com.ps.users_contacts.dtos.GetUserDto;
-import com.ps.users_contacts.dtos.PostUserDto;
-import com.ps.users_contacts.dtos.UpdateUserDto;
-import com.ps.users_contacts.dtos.UserDto;
+import com.ps.users_contacts.dtos.*;
 import com.ps.users_contacts.entities.User;
 import com.ps.users_contacts.services.UserService;
 import org.springframework.http.ResponseEntity;
@@ -56,6 +53,12 @@ public class UserController {
     public ResponseEntity<GetUserDto> deleteUser(@RequestParam Long id) {
         userService.deleteUser(id);
         return ResponseEntity.ok(null);
+    }
+
+    @PostMapping("/change-password")
+    public ResponseEntity<?> updateUserPassword(@RequestBody ChangePasswordDto changePasswordDto) {
+        userService.changePassword(changePasswordDto);
+        return ResponseEntity.ok().build();
     }
 
 }

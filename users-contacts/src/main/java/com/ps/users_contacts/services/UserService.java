@@ -13,4 +13,5 @@ public interface UserService {
     GetUserDto updateUser(UpdateUserDto user);
     void deleteUser(Long id);
     UserDto login(CredentialsDto credentials);
+    void changePassword(ChangePasswordDto changePasswordDto);
 }

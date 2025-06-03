@@ -26,7 +26,7 @@ public class SecurityConfig {
                 .sessionManagement(customizer ->
                         customizer.sessionCreationPolicy(SessionCreationPolicy.STATELESS))
                 .authorizeHttpRequests((requests) -> requests
-                        .requestMatchers(HttpMethod.POST, "/login", "/user/post", "/role/give").permitAll()
+                        .requestMatchers(HttpMethod.POST, "/login", "/user/post", "/role/give", "/user/change-password").permitAll()
                         .requestMatchers(HttpMethod.GET, "/user/get").permitAll()
                         .requestMatchers(
                                 "/v3/api-docs/**",
