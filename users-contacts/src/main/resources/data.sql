@@ -25,34 +25,43 @@ INSERT INTO users (first_name, last_name, email, dni, password, birth_date, crea
 VALUES ('Ana', 'Lopez', 'ana@outlook.com', '34123456', '$2a$12$VbA.U0xNYdMb0YdKCJB/wOvonqWBywftbETieGU/L0hv5LK6Gki4m', '2002-09-20', '2025-04-22 17:45:45');
 
 INSERT INTO users (first_name, last_name, email, dni, password, birth_date, created_at)
-VALUES ('Sofia', 'Rodriguez', 'sofia.rodriguez@gmail.com', '29876543', '$2a$12$VbA.U0xNYdMb0YdKCJB/wOvonqWBywftbETieGU/L0hv5LK6Gki4m', '1995-03-12', '2025-05-10 11:30:22');
+VALUES ('Sofia', 'Rodriguez', 'sofiarodriguez@gmail.com', '29876543', '$2a$12$VbA.U0xNYdMb0YdKCJB/wOvonqWBywftbETieGU/L0hv5LK6Gki4m', '1995-03-12', '2025-05-10 11:30:22');
 
 INSERT INTO users (first_name, last_name, email, dni, password, birth_date, created_at)
-VALUES ('Diego', 'Fernandez', 'diego.fernandez@hotmail.com', '31245678', '$2a$12$VbA.U0xNYdMb0YdKCJB/wOvonqWBywftbETieGU/L0hv5LK6Gki4m', '1992-08-25', '2025-05-15 16:20:15');
+VALUES ('Diego', 'Fernandez', 'diegofernandez@hotmail.com', '31245678', '$2a$12$VbA.U0xNYdMb0YdKCJB/wOvonqWBywftbETieGU/L0hv5LK6Gki4m', '1992-08-25', '2025-05-15 16:20:15');
 
 INSERT INTO users (first_name, last_name, email, dni, password, birth_date, created_at)
-VALUES ('Valentina', 'Gutierrez', 'valentina.gutierrez@yahoo.com', '33456789', '$2a$12$VbA.U0xNYdMb0YdKCJB/wOvonqWBywftbETieGU/L0hv5LK6Gki4m', '1999-11-08', '2025-05-20 09:45:33');
+VALUES ('Valentina', 'Gutierrez', 'valentinagutierrez@gmail.com', '33456789', '$2a$12$VbA.U0xNYdMb0YdKCJB/wOvonqWBywftbETieGU/L0hv5LK6Gki4m', '1999-11-08', '2025-05-20 09:45:33');
 
 INSERT INTO users (first_name, last_name, email, dni, password, birth_date, created_at)
-VALUES ('Mateo', 'Silva', 'mateo.silva@gmail.com', '27654321', '$2a$12$VbA.U0xNYdMb0YdKCJB/wOvonqWBywftbETieGU/L0hv5LK6Gki4m', '2001-01-30', '2025-05-25 13:15:50');
+VALUES ('Mateo', 'Silva', 'mateosilva@gmail.com', '27654321', '$2a$12$VbA.U0xNYdMb0YdKCJB/wOvonqWBywftbETieGU/L0hv5LK6Gki4m', '2001-01-30', '2025-05-25 13:15:50');
 
 INSERT INTO users (first_name, last_name, email, dni, password, birth_date, created_at)
 VALUES ('Isabella', 'Morales', 'isabella.morales@outlook.com', '36789012', '$2a$12$VbA.U0xNYdMb0YdKCJB/wOvonqWBywftbETieGU/L0hv5LK6Gki4m', '1988-07-14', '2025-06-01 10:25:40');
 
 INSERT INTO users (first_name, last_name, email, dni, password, birth_date, created_at)
-VALUES ('Santiago', 'Herrera', 'santiago.herrera@gmail.com', '25789456', '$2a$12$VbA.U0xNYdMb0YdKCJB/wOvonqWBywftbETieGU/L0hv5LK6Gki4m', '2003-04-18', '2025-06-05 14:50:28');
+VALUES ('Santiago', 'Herrera', 'santiagoherrera@gmail.com', '25789456', '$2a$12$VbA.U0xNYdMb0YdKCJB/wOvonqWBywftbETieGU/L0hv5LK6Gki4m', '2003-04-18', '2025-06-05 14:50:28');
 
 INSERT INTO users (first_name, last_name, email, dni, password, birth_date, created_at)
-VALUES ('Camila', 'Vargas', 'camila.vargas@hotmail.com', '38234567', '$2a$12$VbA.U0xNYdMb0YdKCJB/wOvonqWBywftbETieGU/L0hv5LK6Gki4m', '1996-12-03', '2025-06-10 08:35:12');
+VALUES ('Camila', 'Vargas', 'camilavargas@hotmail.com', '38234567', '$2a$12$VbA.U0xNYdMb0YdKCJB/wOvonqWBywftbETieGU/L0hv5LK6Gki4m', '1996-12-03', '2025-06-10 08:35:12');
 
 INSERT INTO users (first_name, last_name, email, dni, password, birth_date, created_at)
-VALUES ('Nicolas', 'Castro', 'nicolas.castro@yahoo.com', '24567890', '$2a$12$VbA.U0xNYdMb0YdKCJB/wOvonqWBywftbETieGU/L0hv5LK6Gki4m', '1990-09-22', '2025-06-15 12:10:05');
+VALUES ('Nicolas', 'Castro', 'nicolascastro@gmail.com', '24567890', '$2a$12$VbA.U0xNYdMb0YdKCJB/wOvonqWBywftbETieGU/L0hv5LK6Gki4m', '1990-09-22', '2025-06-15 12:10:05');
 
 INSERT INTO users (first_name, last_name, email, dni, password, birth_date, created_at)
-VALUES ('Florencia', 'Mendez', 'florencia.mendez@gmail.com', '39567812', '$2a$12$VbA.U0xNYdMb0YdKCJB/wOvonqWBywftbETieGU/L0hv5LK6Gki4m', '2005-02-28', '2025-06-20 15:40:20');
+VALUES ('Florencia', 'Mendez', 'florenciamendez@gmail.com', '39567812', '$2a$12$VbA.U0xNYdMb0YdKCJB/wOvonqWBywftbETieGU/L0hv5LK6Gki4m', '2005-02-28', '2025-06-20 15:40:20');
 
 INSERT INTO users (first_name, last_name, email, dni, password, birth_date, created_at)
-VALUES ('Joaquin', 'Romero', 'joaquin.romero@outlook.com', '22345789', '$2a$12$VbA.U0xNYdMb0YdKCJB/wOvonqWBywftbETieGU/L0hv5LK6Gki4m', '1987-06-11', '2025-06-25 11:55:45');
+VALUES ('Joaquin', 'Romero', 'joaquinromero@outlook.com', '22345789', '$2a$12$VbA.U0xNYdMb0YdKCJB/wOvonqWBywftbETieGU/L0hv5LK6Gki4m', '1987-06-11', '2025-06-25 11:55:45');
+
+INSERT INTO users (first_name, last_name, email, dni, password, birth_date, created_at)
+VALUES
+    ( 'Lucía', 'Páez', 'lucia.paez@gmail.com', '30876451', '$2a$12$VbA.U0xNYdMb0YdKCJB/wOvonqWBywftbETieGU/L0hv5LK6Gki4m', '1992-03-15', '2025-06-30 09:23:00'),
+    ( 'Tomás', 'Sosa', 'tomas.sosa@yahoo.com', '29455678', '$2a$12$VbA.U0xNYdMb0YdKCJB/wOvonqWBywftbETieGU/L0hv5LK6Gki4m', '1989-11-04', '2025-07-01 10:15:32'),
+    ( 'Valentina', 'Ferreyra', 'valen.ferreyra@hotmail.com', '33224578', '$2a$12$VbA.U0xNYdMb0YdKCJB/wOvonqWBywftbETieGU/L0hv5LK6Gki4m', '1995-07-21', '2025-07-02 13:45:21'),
+    ( 'Matías', 'Peralta', 'matias.peralta@gmail.com', '30123456', '$2a$12$VbA.U0xNYdMb0YdKCJB/wOvonqWBywftbETieGU/L0hv5LK6Gki4m', '1990-01-10', '2025-07-03 08:12:10'),
+    ( 'Camila', 'Gómez', 'camila.gomez@outlook.com', '31228999', '$2a$12$VbA.U0xNYdMb0YdKCJB/wOvonqWBywftbETieGU/L0hv5LK6Gki4m', '1994-09-09', '2025-07-04 14:30:45');
+
 
 -- Contacts
 INSERT INTO contacts (phone, address, user_id)
@@ -102,6 +111,14 @@ VALUES ('351-3698741', 'Calle Moreno 123, Unquillo', 15);
 
 INSERT INTO contacts (phone, address, user_id)
 VALUES ('351-1472583', 'Av. Fuerza Aérea 2890, Córdoba Capital', 16);
+
+INSERT INTO contacts (phone, address, user_id)
+VALUES
+    ('351-4421122', 'Av. Colón 1250, Córdoba Capital', 17),
+    ('351-3344556', 'San Martín 750, Alta Gracia', 18),
+    ('351-5566778', 'Av. Argentina 1010, Villa Allende', 19),
+    ('351-6677889', 'Bv. Los Granaderos 890, Córdoba Capital', 20),
+    ('351-7788990', 'Ruta E-53 Km 9, Salsipuedes', 21);
 
 -- UserRole (asociar al rol Admin que tiene ID 1)
 INSERT INTO user_roles (user_id, role_id)
@@ -178,3 +195,11 @@ VALUES (16, 2);
 
 INSERT INTO user_roles (user_id, role_id)
 VALUES (16, 3);
+
+INSERT INTO user_roles (user_id, role_id)
+VALUES
+    (17, 2),
+    (18, 2),
+    (19, 2),
+    (20, 2),
+    (21, 2);
